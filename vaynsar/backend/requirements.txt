@@ -1,0 +1,63 @@
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# AI & ML
+openai-whisper==20231117
+ollama==0.1.7
+transformers==4.35.2
+torch==2.1.1
+torchaudio==2.1.1
+sentence-transformers==2.2.2
+
+# Text-to-Speech
+piper-tts==1.2.0
+coqui-tts==0.18.2
+
+# Audio Processing
+pyaudio==0.2.11
+sounddevice==0.4.6
+librosa==0.10.1
+webrtcvad==2.0.10
+scipy==1.11.4
+
+# Computer Vision
+opencv-python==4.8.1.78
+pillow==10.1.0
+numpy==1.24.4
+
+# Database
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+redis==5.0.1
+
+# Web & API
+httpx==0.25.2
+websockets==12.0
+python-socketio==5.10.0
+
+# Home Automation
+homeassistant-api==4.1.5
+paho-mqtt==1.6.1
+
+# Security & Monitoring
+cryptography==41.0.7
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Utilities
+python-dotenv==1.0.0
+schedule==1.2.0
+python-dateutil==2.8.2
+pytz==2023.3
+aiofiles==23.2.1
+python-magic==0.4.27
+
+# Development & Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+flake8==6.1.0
