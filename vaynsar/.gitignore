@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+.coverage
+.pytest_cache/
+
+# Node
+node_modules/
+.dist/
+build/
+.cache/
+
+# Models and data
+models/
+*.bin
+*.onnx
+*.pth
+*.ckpt
+
+# Logs and temp
+logs/
+.DS_Store
+.tmp/
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+**/.docker/
+
+# Frontend
+frontend/.next/
+frontend/out/
+
+# Local runtime
+homeassistant_config/.storage/
