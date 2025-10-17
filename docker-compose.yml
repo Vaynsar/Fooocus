@@ -1,36 +1,98 @@
-volumes:
-  fooocus-data:
+version: '3.8'
 
 services:
-  app:
-    build: .
-    image: ghcr.io/lllyasviel/fooocus
+  backend:
+    build: ./backend
     ports:
-     - "7865:7865"
-    environment:
-      - CMDARGS=--listen    # Arguments for launch.py.
-      - DATADIR=/content/data   # Directory which stores models, outputs dir
-      - config_path=/content/data/config.txt
-      - config_example_path=/content/data/config_modification_tutorial.txt
-      - path_checkpoints=/content/data/models/checkpoints/
-      - path_loras=/content/data/models/loras/
-      - path_embeddings=/content/data/models/embeddings/
-      - path_vae_approx=/content/data/models/vae_approx/
-      - path_upscale_models=/content/data/models/upscale_models/
-      - path_inpaint=/content/data/models/inpaint/
-      - path_controlnet=/content/data/models/controlnet/
-      - path_clip_vision=/content/data/models/clip_vision/
-      - path_fooocus_expansion=/content/data/models/prompt_expansion/fooocus_expansion/
-      - path_outputs=/content/app/outputs/    # Warning: If it is not located under '/content/app', you can't see history log!
+      - "8000:8000"
     volumes:
-      - fooocus-data:/content/data
-      #- ./models:/import/models   # Once you import files, you don't need to mount again.
-      #- ./outputs:/import/outputs  # Once you import files, you don't need to mount again.
-    tty: true
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - OLLAMA_HOST=ollama:11434
+      - POSTGRES_HOST=postgres
+      - REDIS_HOST=redis
+      - POSTGRES_DB=vaynsar
+      - POSTGRES_USER=suryansh
+      - POSTGRES_PASSWORD=secure_password
+    depends_on:
+      - postgres
+      - redis
+      - ollama
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: vaynsar
+      POSTGRES_USER: suryansh
+      POSTGRES_PASSWORD: secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    restart: unless-stopped
     deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
-              device_ids: ['0']
-              capabilities: [compute, utility]
+              count: 1
+              capabilities: [gpu]
+
+  homeassistant:
+    image: homeassistant/home-assistant:stable
+    ports:
+      - "8123:8123"
+    volumes:
+      - ./homeassistant_config:/config
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  ollama_data:
