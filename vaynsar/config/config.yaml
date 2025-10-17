@@ -1,0 +1,121 @@
+# VAYNSAR Configuration File
+
+system:
+  name: "VAYNSAR"
+  version: "1.0.0"
+  user_name: "Suryansh"
+  location: "Home"
+
+voice:
+  wake_word: "vaynsar"
+  language: "en-GB"
+  model_size: "base"  # whisper model: tiny, base, small, medium, large
+  energy_threshold: 300.0
+  silence_duration: 2.0
+  tts_engine: "piper"  # piper or coqui
+  voice_model: "en_GB-alan-medium"
+  speech_speed: 1.0
+
+nlp:
+  model: "llama3"
+  max_history: 20
+  temperature: 0.7
+  max_tokens: 500
+
+database:
+  postgres:
+    host: "localhost"
+    port: 5432
+    database: "vaynsar"
+    user: "suryansh"
+    max_connections: 10
+  
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    cache_ttl: 3600
+
+modules:
+  security:
+    enabled: true
+    auto_arm_schedule: "23:00"
+    auto_disarm_schedule: "07:00"
+    alert_delay: 30  # seconds
+    
+  automation:
+    enabled: true
+    default_scenes:
+      - good_morning
+      - good_night
+      - away
+      - movie
+    
+  research:
+    enabled: true
+    default_sources:
+      - arxiv
+      - google_scholar
+    max_results: 20
+    
+  health:
+    enabled: true
+    fitness_sync_interval: 3600  # seconds
+    
+  finance:
+    enabled: true
+    portfolio_update_interval: 300  # seconds
+    
+  workshop:
+    enabled: true
+    machines:
+      - type: "3d_printer"
+        name: "Prusa i3 MK3"
+      - type: "cnc"
+        name: "CNC Router"
+
+api_integrations:
+  weather:
+    enabled: true
+    update_interval: 1800  # seconds
+  
+  news:
+    enabled: true
+    categories:
+      - technology
+      - science
+      - business
+    update_interval: 3600
+  
+  calendar:
+    enabled: true
+    sync_interval: 300
+
+ui:
+  theme: "holographic"
+  colors:
+    primary: "#00ffff"
+    secondary: "#0088ff"
+    accent: "#00ff88"
+    warning: "#ffaa00"
+    danger: "#ff0000"
+  
+  animations:
+    enabled: true
+    particle_count: 1000
+    auto_rotate_speed: 0.5
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/vaynsar.log"
+  max_size_mb: 100
+  backup_count: 5
+
+security_settings:
+  encryption_enabled: true
+  require_authentication: false
+  allowed_ips: []
+  rate_limiting:
+    enabled: true
+    max_requests_per_minute: 60
