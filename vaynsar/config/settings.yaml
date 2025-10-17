@@ -1,0 +1,34 @@
+app:
+  name: VAYNSAR
+  wake_word: vaynsar
+  env: development
+
+llm:
+  provider: ollama
+  model: llama3
+  host: http://ollama:11434
+
+stt:
+  provider: whisper
+  model: base
+
+tts:
+  provider: piper
+  voice: en_GB-alan-medium
+  emotion: calm
+
+database:
+  postgres:
+    host: postgres
+    port: 5432
+    db: vaynsar
+    user: suryansh
+    password: secure_password
+  redis:
+    host: redis
+    port: 6379
+
+security:
+  process_voice_locally: true
+  delete_voice_after_processing: true
+  tls: false
